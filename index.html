@@ -279,9 +279,7 @@ async function syncInventory(){
    x.category=String(v.categoria||'').trim();
    // Every category uses the master inventory prices, even after a description edit.
    const inventoryName=String(v.descripcion||'').trim();
-   const catalogName=String(x.n||'').trim();
-   const mismatched=Boolean(catalogName&&inventoryName&&catalogName.toLocaleLowerCase('es')!==inventoryName.toLocaleLowerCase('es'));
-   if(!mismatched)x.s=v.talla;
+   x.s=v.talla;
    if(inventoryName)x.n=inventoryName;
    const usd=Number(v.precioUSD),cop=Number(v.precioCOP);
    if(Number.isFinite(usd)&&usd>=0)x.p=usd;
