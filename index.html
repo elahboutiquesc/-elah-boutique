@@ -274,7 +274,7 @@ async function syncInventory(){
    let x=existing.get(ref);
    if(typeof excludedCatalogRefs!=='undefined'&&excludedCatalogRefs.has(ref)){if(x)x.inventoryVerified=false;continue;}
    if(!x){x={id:nextId++,r:ref};data.push(x);existing.set(ref,x);if(typeof latestCatalogRefs!=='undefined'&&!latestCatalogRefs.includes(ref)){if(latestCatalogInventoryLoaded)latestCatalogRefs.unshift(ref);else latestCatalogRefs.push(ref);}}
-   x.inventoryVerified=true;
+   x.inventoryVerified=Number(v.stock)>0;
    if(ref==='ELAH-BL021')x.img='/images/bl021-top-vino.png';
    x.category=String(v.categoria||'').trim();
    // Every category uses the master inventory prices, even after a description edit.
